@@ -35,6 +35,44 @@
 
 window.LW_FAMILIES = {
 
+
+  /* ================================================================
+     MIKE — DEMO ENTRY (show Mike what the archive looks/feels like)
+     Safe public facts only; growth %, exact dates, board seats left
+     out on purpose — a demo should feel moving, not read like a bio.
+     ⚠ CHECK BEFORE SHOWING: this says his brother is JOSH (CIO);
+     earlier notes said "Sam Linton". Confirm and edit. Films are the
+     unlisted videos we have permission for, as placeholders.
+     Subdomain: mike.legacyworks.studio
+     ================================================================ */
+  "mike": {
+    familyName: "Linton",
+    subject: "Mike Linton",
+    years: "A life in building things that last",
+    visibility: "private",
+    portrait: "",
+    intro:
+      "Every family has a story of how it came to be \u2014 the risks taken, the values passed down, the work built by one generation and carried by the next.\n\n" +
+      "This is that story for the Lintons: from a company started in Salt Lake City in 1983, to the family who still runs it together today. Told the way it should be \u2014 in their own voices, kept for the generations still to come.",
+    quote: {
+      text: "The things that matter most are the ones you pass on \u2014 the values, the work, the stories. Everything else is just the paperwork.",
+      attrib: "The Linton family"
+    },
+    films: [
+      { id: "TTyXqcpI1JY", chapter: "The featured story", title: "A life, in his own words", desc: "A story told first-hand, set to the photographs that marked the years. (Demo placeholder \u2014 replace with Mike\u2019s own recording.)", date: "2026", vertical: false },
+      { id: "Qu8vU9fs4SU", chapter: "A moment", title: "The stories we almost lost", desc: "The kind of memory that only surfaces when someone finally sits down and asks.", date: "2026", vertical: true },
+      { id: "k3F27M_vyEw", chapter: "A reflection", title: "On writing it down before it\u2019s gone", desc: "Why the stories worth keeping are the ones we so often mean to record, and don\u2019t.", date: "2026", vertical: true }
+    ],
+    gallery: [],
+    timeline: [
+      { year: "1983", event: "VLCM is founded in Salt Lake City, Utah \u2014 the beginning of a family enterprise." },
+      { year: "The early years", event: "The company grows from its Utah roots into one of the region\u2019s trusted technology names." },
+      { year: "2020", event: "Mike steps fully into leadership as CEO, carrying forward what his father built." },
+      { year: "Today", event: "Still a family business \u2014 run alongside his brother Josh, guided by the values passed down from his father, Rich." }
+    ],
+    closing: "The story continues."
+  },
+
   /* ---------------------------------------------------------------- */
   "linton": {
     familyName: "Linton",
