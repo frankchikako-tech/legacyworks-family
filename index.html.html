@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- ═══════════════════════════════════════════════════════════════════════
+     FAMILY ARCHIVE — serves EVERY family subdomain from this one file.
+
+     HOW IT WORKS:
+       *.legacyworks.studio  →  this Pages project  →  this file
+       JS reads the hostname (e.g. "linton" from linton.legacyworks.studio),
+       looks it up in families.js, and renders that family's archive.
+
+     TO ADD A FAMILY: edit families.js only. Nothing here changes.
+
+     CLOUDFLARE SETUP (one time):
+       1. Pages project → Custom domains → add:  *.legacyworks.studio
+       2. In DNS, the wildcard CNAME record Cloudflare creates should be
+          PROXIED (orange cloud) so the certificate covers subdomains.
+       3. Cloudflare's universal cert covers ONE wildcard level
+          (*.legacyworks.studio) — which is exactly what we need.
+
+     NOTE ON PRIVACY: the noindex tag below is set by JS for private families.
+     Search engines respect it, but it is privacy-by-obscurity — anyone with
+     the link can view. That is fine for family sharing; don't describe it to
+     families as "secure".
+     ═══════════════════════════════════════════════════════════════════════ -->
+<title>Family Archive | LegacyWorks</title>
+<meta name="theme-color" content="#1a1a1a" />
+<meta name="referrer" content="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231a1a1a'/><text x='50%25' y='58%25' text-anchor='middle' fill='%23c9a961' font-family='Georgia,serif' font-size='20' font-style='italic'>L</text></svg>" />
+<style>
+  :root{
+    --charcoal:#1a1a1a; --charcoal-deep:#141414; --ink:#111; --cream:#f5efe6;
+    --cream-deep:#ebe2d2; --cream-soft:#faf6ee; --gold:#c9a961; --gold-deep:#a88842;
+    --gold-soft:#e0c898; --muted:#6b6258;
+    --display:"Cormorant Garamond",Georgia,serif; --body:"Inter",-apple-system,sans-serif;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{font-family:var(--body);font-size:16px;line-height:1.7;color:var(--ink);background:var(--cream-soft)}
+  a{color:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
+
+  /* hero */
+  .fa-hero{background:var(--charcoal);color:var(--cream);padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .fa-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(201,169,97,.14),transparent 65%)}
+  .fa-hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+  .fa-eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+  .fa-hero h1{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;color:var(--cream);margin-bottom:1rem}
+  .fa-hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .fa-hero p{color:rgba(245,239,230,.7);font-size:1.05rem;line-height:1.7;max-width:52ch;margin:0 auto}
+  .fa-badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.75rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,239,230,.45);border:1px solid rgba(245,239,230,.18);padding:.5rem 1rem}
+
+  /* films */
+  .fa-films{padding:5rem 0}
+  .fa-film{margin-bottom:4rem}
+  .fa-film:last-child{margin-bottom:0}
+  .fa-film-video{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(201,169,97,.28);overflow:hidden}
+  .fa-film-video.vertical{aspect-ratio:9/16;max-width:340px;margin:0 auto}
+  .fa-film-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .fa-film-meta{margin-top:1.1rem}
+  .fa-film-meta.center{text-align:center}
+  .fa-date{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.4rem}
+  .fa-film-meta h2{font-family:var(--display);font-size:1.7rem;font-weight:500;line-height:1.2;margin-bottom:.35rem}
+  .fa-film-meta p{color:var(--muted);font-size:.93rem;line-height:1.65}
+
+  /* share */
+  .fa-share-wrap{background:var(--cream-deep);padding:4rem 1.5rem}
+  .fa-share{max-width:720px;margin:0 auto;background:var(--cream-soft);border-left:3px solid var(--gold);padding:1.75rem 2rem}
+  .fa-share h3{font-family:var(--display);font-size:1.45rem;font-weight:500;margin-bottom:.5rem}
+  .fa-share p{font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+  .fa-share-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  .fa-url{flex:1;min-width:220px;padding:.75rem 1rem;background:#fff;border:1px solid rgba(0,0,0,.12);font-family:var(--body);font-size:.85rem;color:var(--muted)}
+  .fa-copy{padding:.75rem 1.25rem;background:var(--charcoal);color:var(--cream);border:none;font-family:var(--body);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+  .fa-copy:hover{background:#333}
+
+  /* footer */
+  .fa-foot{text-align:center;padding:3rem 1.5rem}
+  .fa-mark{font-family:var(--display);font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);margin-bottom:.4rem}
+  .fa-mark span{color:var(--gold-deep)}
+  .fa-foot p{font-size:.85rem;color:var(--muted);font-style:italic}
+  .fa-foot a{color:var(--gold-deep);text-decoration:none;font-size:.8rem}
+
+  /* not found */
+  .fa-404{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem}
+  .fa-404 h1{font-family:var(--display);font-weight:300;font-size:2.4rem;margin-bottom:.75rem}
+  .fa-404 p{color:var(--muted);margin-bottom:1.5rem}
+  .fa-404 a{display:inline-block;background:var(--charcoal);color:var(--cream);padding:.9rem 1.75rem;text-decoration:none;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+
+  @media(max-width:560px){.fa-films{padding:3.5rem 0}.fa-film{margin-bottom:3rem}}
+</style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="families.js"></script>
+  <script>
+  (function(){
+    // --- work out which family this is, from the subdomain ---
+    // linton.legacyworks.studio -> "linton"
+    // ?family=linton also works, for local testing
+    function getKey(){
+      var q = new URLSearchParams(window.location.search).get('family');
+      if (q) return q.toLowerCase();
+      var host = window.location.hostname;              // e.g. linton.legacyworks.studio
+      var parts = host.split('.');
+      // ignore www / bare domain / localhost
+      if (parts.length < 3) return null;
+      var sub = parts[0].toLowerCase();
+      if (sub === 'www') return null;
+      return sub;
+    }
+
+    function esc(s){
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    var key = getKey();
+    var fams = window.LW_FAMILIES || {};
+    var fam = key ? fams[key] : null;
+    var app = document.getElementById('app');
+
+    // --- no such family ---
+    if (!fam) {
+      document.title = 'Archive not found | LegacyWorks';
+      var m = document.createElement('meta');
+      m.name = 'robots'; m.content = 'noindex, nofollow';
+      document.head.appendChild(m);
+      app.innerHTML =
+        '<div class="fa-404"><div>' +
+          '<h1>We couldn\u2019t find that archive.</h1>' +
+          '<p>Please check the link you were given, or get in touch and we\u2019ll help.</p>' +
+          '<a href="https://legacyworks.studio">Go to LegacyWorks</a>' +
+        '</div></div>';
+      return;
+    }
+
+    // --- privacy: family chooses ---
+    var isPrivate = (fam.visibility || 'private') !== 'public';
+    if (isPrivate) {
+      var r = document.createElement('meta');
+      r.name = 'robots'; r.content = 'noindex, nofollow';
+      document.head.appendChild(r);
+    }
+
+    document.title = 'The ' + fam.familyName + ' Family Archive | LegacyWorks';
+
+    // --- build films ---
+    var filmsHtml = (fam.films || []).map(function(f){
+      var vert = f.vertical ? ' vertical' : '';
+      var center = f.vertical ? ' center' : '';
+      return '' +
+        '<div class="fa-film">' +
+          '<div class="fa-film-video' + vert + '">' +
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(f.id) + '" ' +
+              'title="' + esc(f.title) + '" allowfullscreen loading="lazy" ' +
+              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>' +
+          '</div>' +
+          '<div class="fa-film-meta' + center + '">' +
+            (f.date ? '<div class="fa-date">Recorded ' + esc(f.date) + '</div>' : '') +
+            '<h2>' + esc(f.title) + '</h2>' +
+            (f.desc ? '<p>' + esc(f.desc) + '</p>' : '') +
+          '</div>' +
+        '</div>';
+    }).join('');
+
+    var badge = isPrivate
+      ? '<div class="fa-badge">\uD83D\uDD12 &nbsp;Private &mdash; visible only to those with this link</div>'
+      : '';
+
+    var shareCopy = isPrivate
+      ? 'Anyone with this link can watch. Send it to brothers, sisters, children, grandchildren \u2014 anyone who should have these stories. There\u2019s no login and nothing to install.'
+      : 'Your family chose to make this archive public. Share it with anyone \u2014 there\u2019s no login and nothing to install.';
+
+    app.innerHTML = '' +
+      '<section class="fa-hero"><div class="fa-hero-inner">' +
+        '<div class="fa-eyebrow">A family archive</div>' +
+        '<h1>The ' + esc(fam.familyName) + '<br><em>Family Archive</em></h1>' +
+        '<p>' + esc(fam.intro || '') + '</p>' +
+        badge +
+      '</div></section>' +
+      '<section class="fa-films"><div class="wrap">' + filmsHtml + '</div></section>' +
+      '<section class="fa-share-wrap"><div class="fa-share">' +
+        '<h3>Share this with your family</h3>' +
+        '<p>' + shareCopy + '</p>' +
+        '<div class="fa-share-row">' +
+          '<input type="text" class="fa-url" id="shareUrl" readonly />' +
+          '<button class="fa-copy" id="copyBtn">Copy link</button>' +
+        '</div>' +
+      '</div></section>' +
+      '<div class="fa-foot">' +
+        '<div class="fa-mark">Legacy<span>Works</span></div>' +
+        '<p>Every life remembered.</p>' +
+        '<p style="margin-top:.75rem"><a href="https://legacyworks.studio">legacyworks.studio</a></p>' +
+      '</div>';
+
+    // share box
+    var input = document.getElementById('shareUrl');
+    input.value = window.location.origin + window.location.pathname;
+    document.getElementById('copyBtn').addEventListener('click', function(){
+      var btn = this;
+      function done(){ var t = btn.textContent; btn.textContent = 'Copied \u2713';
+        setTimeout(function(){ btn.textContent = t; }, 1800); }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(input.value).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback(){
+        input.select(); input.setSelectionRange(0, 99999);
+        try { document.execCommand('copy'); done(); }
+        catch(e){ window.prompt('Copy this link:', input.value); }
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
