@@ -4,94 +4,182 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- ═══════════════════════════════════════════════════════════════════════
-     FAMILY ARCHIVE — serves EVERY family subdomain from this one file.
-
-     HOW IT WORKS:
-       *.legacyworks.studio  →  this Pages project  →  this file
-       JS reads the hostname (e.g. "linton" from linton.legacyworks.studio),
-       looks it up in families.js, and renders that family's archive.
-
-     TO ADD A FAMILY: edit families.js only. Nothing here changes.
-
-     CLOUDFLARE SETUP (one time):
-       1. Pages project → Custom domains → add:  *.legacyworks.studio
-       2. In DNS, the wildcard CNAME record Cloudflare creates should be
-          PROXIED (orange cloud) so the certificate covers subdomains.
-       3. Cloudflare's universal cert covers ONE wildcard level
-          (*.legacyworks.studio) — which is exactly what we need.
-
-     NOTE ON PRIVACY: the noindex tag below is set by JS for private families.
-     Search engines respect it, but it is privacy-by-obscurity — anyone with
-     the link can view. That is fine for family sharing; don't describe it to
-     families as "secure".
+     FAMILY ARCHIVE (premium) — serves every family subdomain from this file.
+     Reads the subdomain (e.g. "linton"), looks it up in families.js, renders.
+     Edit families.js to add/enrich families. This file never changes.
+     Videos must be UNLISTED or PUBLIC on YouTube (not Private) to embed.
      ═══════════════════════════════════════════════════════════════════════ -->
 <title>Family Archive | LegacyWorks</title>
-<meta name="theme-color" content="#1a1a1a" />
+<meta name="theme-color" content="#12100e" />
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231a1a1a'/><text x='50%25' y='58%25' text-anchor='middle' fill='%23c9a961' font-family='Georgia,serif' font-size='20' font-style='italic'>L</text></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100e'/><text x='50%25' y='58%25' text-anchor='middle' fill='%23c9a961' font-family='Georgia,serif' font-size='20' font-style='italic'>L</text></svg>" />
 <style>
   :root{
-    --charcoal:#1a1a1a; --charcoal-deep:#141414; --ink:#111; --cream:#f5efe6;
-    --cream-deep:#ebe2d2; --cream-soft:#faf6ee; --gold:#c9a961; --gold-deep:#a88842;
-    --gold-soft:#e0c898; --muted:#6b6258;
-    --display:"Cormorant Garamond",Georgia,serif; --body:"Inter",-apple-system,sans-serif;
+    --bg:#12100e;            /* deep warm black */
+    --bg-soft:#1a1714;
+    --paper:#f7f2e9;         /* warm paper */
+    --paper-deep:#ece3d4;
+    --ink:#1a1714;
+    --gold:#c9a961;
+    --gold-deep:#a3823f;
+    --gold-soft:#e2cc99;
+    --muted:#8a7f70;
+    --muted-light:rgba(247,242,233,.55);
+    --hair:rgba(201,169,97,.28);
+    --display:"Cormorant Garamond",Georgia,serif;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   }
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-font-smoothing:antialiased}
-  body{font-family:var(--body);font-size:16px;line-height:1.7;color:var(--ink);background:var(--cream-soft)}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{font-family:var(--body);font-size:16px;line-height:1.7;color:var(--ink);background:var(--paper)}
   a{color:inherit}
-  .wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
+  ::selection{background:rgba(201,169,97,.3);color:var(--ink)}
 
-  /* hero */
-  .fa-hero{background:var(--charcoal);color:var(--cream);padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
-  .fa-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(201,169,97,.14),transparent 65%)}
-  .fa-hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
-  .fa-eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
-  .fa-hero h1{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;color:var(--cream);margin-bottom:1rem}
-  .fa-hero h1 em{font-style:italic;color:var(--gold-soft)}
-  .fa-hero p{color:rgba(245,239,230,.7);font-size:1.05rem;line-height:1.7;max-width:52ch;margin:0 auto}
-  .fa-badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.75rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,239,230,.45);border:1px solid rgba(245,239,230,.18);padding:.5rem 1rem}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-  /* films */
-  .fa-films{padding:5rem 0}
-  .fa-film{margin-bottom:4rem}
-  .fa-film:last-child{margin-bottom:0}
-  .fa-film-video{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(201,169,97,.28);overflow:hidden}
-  .fa-film-video.vertical{aspect-ratio:9/16;max-width:340px;margin:0 auto}
-  .fa-film-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .fa-film-meta{margin-top:1.1rem}
-  .fa-film-meta.center{text-align:center}
-  .fa-date{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.4rem}
-  .fa-film-meta h2{font-family:var(--display);font-size:1.7rem;font-weight:500;line-height:1.2;margin-bottom:.35rem}
-  .fa-film-meta p{color:var(--muted);font-size:.93rem;line-height:1.65}
+  /* ══ OVERTURE (opening) ══ */
+  .overture{position:relative;min-height:100vh;background:var(--bg);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:3rem 1.5rem}
+  .overture::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(201,169,97,.16),transparent 70%)}
+  .overture::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background:radial-gradient(circle at 50% 120%,rgba(201,169,97,.10),transparent 55%)}
+  .ov-inner{position:relative;z-index:2;max-width:820px}
+  .ov-crest{width:56px;height:56px;margin:0 auto 2.5rem;border:1px solid var(--hair);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;
+    font-size:1.7rem;color:var(--gold-soft)}
+  .ov-portrait{width:150px;height:150px;margin:0 auto 2.25rem;border-radius:50%;object-fit:cover;
+    border:1px solid var(--hair);box-shadow:0 0 0 6px rgba(201,169,97,.06),0 30px 60px rgba(0,0,0,.5)}
+  .ov-eyebrow{font-size:.68rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:2rem;padding-left:.42em}
+  .ov-title{font-family:var(--display);font-weight:300;font-size:clamp(3rem,9vw,6.5rem);line-height:.98;
+    letter-spacing:-.015em}
+  .ov-title .the{display:block;font-size:.32em;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--muted-light);margin-bottom:1.2rem;font-family:var(--body);font-weight:400}
+  .ov-title em{display:block;font-style:italic;color:var(--gold-soft);margin-top:.1em}
+  .ov-years{margin-top:2rem;font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--muted-light)}
+  .ov-scroll{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:2;
+    font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-light);
+    display:flex;flex-direction:column;align-items:center;gap:.7rem}
+  .ov-scroll::after{content:"";width:1px;height:38px;background:linear-gradient(var(--gold),transparent);
+    animation:drift 2.4s ease-in-out infinite}
+  @keyframes drift{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+  .ov-badge{position:absolute;top:1.75rem;left:50%;transform:translateX(-50%);z-index:2;
+    font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-light);
+    border:1px solid rgba(247,242,233,.16);padding:.45rem 1rem;border-radius:2px;white-space:nowrap}
 
-  /* share */
-  .fa-share-wrap{background:var(--cream-deep);padding:4rem 1.5rem}
-  .fa-share{max-width:720px;margin:0 auto;background:var(--cream-soft);border-left:3px solid var(--gold);padding:1.75rem 2rem}
-  .fa-share h3{font-family:var(--display);font-size:1.45rem;font-weight:500;margin-bottom:.5rem}
-  .fa-share p{font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
-  .fa-share-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-  .fa-url{flex:1;min-width:220px;padding:.75rem 1rem;background:#fff;border:1px solid rgba(0,0,0,.12);font-family:var(--body);font-size:.85rem;color:var(--muted)}
-  .fa-copy{padding:.75rem 1.25rem;background:var(--charcoal);color:var(--cream);border:none;font-family:var(--body);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
-  .fa-copy:hover{background:#333}
+  /* ══ INTRO ══ */
+  .intro{background:var(--paper);padding:7rem 1.5rem}
+  .intro-inner{max-width:660px;margin:0 auto;text-align:center}
+  .rule{width:44px;height:1px;background:var(--gold-deep);margin:0 auto 2.5rem}
+  .intro p{font-family:var(--display);font-size:clamp(1.4rem,2.8vw,1.85rem);font-weight:300;
+    line-height:1.55;color:var(--ink)}
+  .intro p+p{margin-top:1.5rem}
 
-  /* footer */
-  .fa-foot{text-align:center;padding:3rem 1.5rem}
-  .fa-mark{font-family:var(--display);font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);margin-bottom:.4rem}
-  .fa-mark span{color:var(--gold-deep)}
-  .fa-foot p{font-size:.85rem;color:var(--muted);font-style:italic}
-  .fa-foot a{color:var(--gold-deep);text-decoration:none;font-size:.8rem}
+  /* ══ QUOTE ══ */
+  .quote{background:var(--bg);color:var(--paper);padding:7rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+  .quote::before{content:"\201C";position:absolute;top:2.5rem;left:50%;transform:translateX(-50%);
+    font-family:var(--display);font-size:9rem;color:rgba(201,169,97,.16);line-height:1}
+  .quote-inner{position:relative;max-width:760px;margin:0 auto}
+  .quote blockquote{font-family:var(--display);font-weight:300;font-style:italic;
+    font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.35;color:var(--paper)}
+  .quote cite{display:block;margin-top:2rem;font-family:var(--body);font-style:normal;
+    font-size:.72rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 
-  /* not found */
-  .fa-404{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem}
-  .fa-404 h1{font-family:var(--display);font-weight:300;font-size:2.4rem;margin-bottom:.75rem}
-  .fa-404 p{color:var(--muted);margin-bottom:1.5rem}
-  .fa-404 a{display:inline-block;background:var(--charcoal);color:var(--cream);padding:.9rem 1.75rem;text-decoration:none;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  /* ══ FILMS ══ */
+  .films{background:var(--paper);padding:6rem 1.5rem 7rem}
+  .films-inner{max-width:920px;margin:0 auto}
+  .films-head{text-align:center;margin-bottom:5rem}
+  .films-head .rule{margin-bottom:2rem}
+  .films-head .lbl{font-size:.68rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-deep)}
+  .films-head h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4.5vw,3rem);
+    line-height:1.15;margin-top:1rem}
+  .film{margin-bottom:6rem}
+  .film:last-child{margin-bottom:0}
+  .film-index{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.5rem;justify-content:center}
+  .film-num{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--gold-deep)}
+  .film-chapter{font-size:.66rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .film-frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.5);border:1px solid var(--hair)}
+  .film-frame.vertical{aspect-ratio:9/16;max-width:340px;margin:0 auto}
+  .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .film-meta{text-align:center;margin-top:1.75rem;max-width:540px;margin-left:auto;margin-right:auto}
+  .film-meta h3{font-family:var(--display);font-size:1.9rem;font-weight:500;line-height:1.2;margin-bottom:.5rem}
+  .film-meta p{color:var(--muted);font-size:.98rem;line-height:1.7}
+  .film-date{margin-top:.9rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep)}
+  .film-div{width:1px;height:3.5rem;background:linear-gradient(var(--gold-deep),transparent);margin:3rem auto 0}
 
-  @media(max-width:560px){.fa-films{padding:3.5rem 0}.fa-film{margin-bottom:3rem}}
+  /* ══ GALLERY ══ */
+  .gallery{background:var(--paper-deep);padding:6rem 1.5rem}
+  .gallery-inner{max-width:1000px;margin:0 auto}
+  .gallery-head{text-align:center;margin-bottom:3rem}
+  .gallery-head .lbl{font-size:.68rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-deep)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+  .gallery-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:sepia(.12) contrast(.98);
+    border:1px solid var(--hair);transition:filter .5s ease,transform .5s ease}
+  .gallery-grid img:hover{filter:none;transform:scale(1.02)}
+
+  /* ══ TIMELINE ══ */
+  .timeline{background:var(--bg);color:var(--paper);padding:7rem 1.5rem}
+  .tl-inner{max-width:640px;margin:0 auto}
+  .tl-head{text-align:center;margin-bottom:4rem}
+  .tl-head .lbl{font-size:.68rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  .tl-head h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4.5vw,2.8rem);margin-top:1rem;color:var(--paper)}
+  .tl-list{position:relative;padding-left:2.5rem}
+  .tl-list::before{content:"";position:absolute;left:.35rem;top:.4rem;bottom:.4rem;width:1px;
+    background:linear-gradient(var(--gold-deep),rgba(201,169,97,.15))}
+  .tl-item{position:relative;padding-bottom:2.5rem}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-2.5rem;top:.5rem;width:11px;height:11px;
+    border-radius:50%;background:var(--bg);border:1px solid var(--gold);transform:translateX(-.15px)}
+  .tl-year{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--gold-soft);margin-bottom:.2rem}
+  .tl-event{font-size:.98rem;color:var(--muted-light);line-height:1.6}
+
+  /* ══ SHARE ══ */
+  .share{background:var(--paper);padding:6rem 1.5rem}
+  .share-inner{max-width:640px;margin:0 auto;text-align:center}
+  .share h3{font-family:var(--display);font-weight:300;font-size:clamp(1.8rem,3.6vw,2.4rem);margin-bottom:1rem}
+  .share p{color:var(--muted);font-size:.98rem;line-height:1.7;margin-bottom:2rem;max-width:48ch;margin-left:auto;margin-right:auto}
+  .share-row{display:flex;gap:.6rem;max-width:460px;margin:0 auto;flex-wrap:wrap}
+  .share-url{flex:1;min-width:220px;padding:.9rem 1.1rem;background:var(--paper-deep);border:1px solid var(--hair);
+    font-family:var(--body);font-size:.85rem;color:var(--muted);border-radius:2px}
+  .share-btn{padding:.9rem 1.6rem;background:var(--bg);color:var(--paper);border:none;border-radius:2px;
+    font-family:var(--body);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;transition:background .25s ease;white-space:nowrap}
+  .share-btn:hover{background:var(--gold-deep)}
+
+  /* ══ COLOPHON ══ */
+  .colophon{background:var(--bg);color:var(--paper);text-align:center;padding:5rem 1.5rem 4rem;position:relative;overflow:hidden}
+  .colophon::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(201,169,97,.10),transparent 65%)}
+  .col-inner{position:relative}
+  .col-closing{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.8rem,5vw,3rem);
+    color:var(--gold-soft);margin-bottom:2.5rem;line-height:1.3}
+  .col-mark{font-family:var(--display);font-size:1.15rem;letter-spacing:.24em;text-transform:uppercase;color:var(--paper)}
+  .col-mark span{color:var(--gold)}
+  .col-tag{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-light);margin-top:.6rem}
+  .col-link{display:inline-block;margin-top:1.5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s}
+  .col-link:hover{border-color:var(--gold)}
+
+  /* ══ NOT FOUND ══ */
+  .nf{min-height:100vh;background:var(--bg);color:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
+  .nf-inner{max-width:460px}
+  .nf .ov-crest{margin-bottom:2rem}
+  .nf h1{font-family:var(--display);font-weight:300;font-size:2.6rem;margin-bottom:1rem}
+  .nf p{color:var(--muted-light);margin-bottom:2rem;line-height:1.7}
+  .nf a{display:inline-block;background:var(--gold);color:var(--bg);padding:.9rem 1.9rem;text-decoration:none;
+    font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
+
+  @media(max-width:600px){
+    .intro,.quote,.timeline,.share,.gallery{padding-left:1.25rem;padding-right:1.25rem}
+    .film{margin-bottom:4.5rem}
+    .ov-portrait{width:118px;height:118px}
+  }
 </style>
 </head>
 <body>
@@ -100,122 +188,153 @@
   <script src="families.js"></script>
   <script>
   (function(){
-    // --- work out which family this is, from the subdomain ---
-    // linton.legacyworks.studio -> "linton"
-    // ?family=linton also works, for local testing
     function getKey(){
-      var q = new URLSearchParams(window.location.search).get('family');
-      if (q) return q.toLowerCase();
-      var host = window.location.hostname;              // e.g. linton.legacyworks.studio
-      var parts = host.split('.');
-      // ignore www / bare domain / localhost
-      if (parts.length < 3) return null;
-      var sub = parts[0].toLowerCase();
-      if (sub === 'www') return null;
-      return sub;
+      var q=new URLSearchParams(location.search).get('family');
+      if(q) return q.toLowerCase();
+      var p=location.hostname.split('.');
+      if(p.length<3) return null;
+      var s=p[0].toLowerCase();
+      return (s==='www')?null:s;
     }
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function roman(n){var r=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];return r[n]||n;}
 
-    function esc(s){
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-      });
-    }
+    var key=getKey();
+    var fam=(window.LW_FAMILIES||{})[key];
+    var app=document.getElementById('app');
 
-    var key = getKey();
-    var fams = window.LW_FAMILIES || {};
-    var fam = key ? fams[key] : null;
-    var app = document.getElementById('app');
-
-    // --- no such family ---
-    if (!fam) {
-      document.title = 'Archive not found | LegacyWorks';
-      var m = document.createElement('meta');
-      m.name = 'robots'; m.content = 'noindex, nofollow';
-      document.head.appendChild(m);
-      app.innerHTML =
-        '<div class="fa-404"><div>' +
-          '<h1>We couldn\u2019t find that archive.</h1>' +
-          '<p>Please check the link you were given, or get in touch and we\u2019ll help.</p>' +
-          '<a href="https://legacyworks.studio">Go to LegacyWorks</a>' +
-        '</div></div>';
+    if(!fam){
+      document.title='Archive not found | LegacyWorks';
+      var mm=document.createElement('meta');mm.name='robots';mm.content='noindex, nofollow';document.head.appendChild(mm);
+      app.innerHTML='<div class="nf"><div class="nf-inner">'+
+        '<div class="ov-crest">L</div>'+
+        '<h1>We couldn\u2019t find that archive</h1>'+
+        '<p>Please check the link you were given, or get in touch and we\u2019ll gladly help.</p>'+
+        '<a href="https://legacyworks.studio">Visit LegacyWorks</a></div></div>';
       return;
     }
 
-    // --- privacy: family chooses ---
-    var isPrivate = (fam.visibility || 'private') !== 'public';
-    if (isPrivate) {
-      var r = document.createElement('meta');
-      r.name = 'robots'; r.content = 'noindex, nofollow';
-      document.head.appendChild(r);
+    var isPrivate=(fam.visibility||'private')!=='public';
+    if(isPrivate){var r=document.createElement('meta');r.name='robots';r.content='noindex, nofollow';document.head.appendChild(r);}
+    document.title='The '+fam.familyName+' Family Archive | LegacyWorks';
+
+    var H=[];
+
+    /* ── OVERTURE ── */
+    var crest = fam.portrait
+      ? '<img class="ov-portrait" src="'+esc(fam.portrait)+'" alt="'+esc(fam.subject||fam.familyName)+'" />'
+      : '<div class="ov-crest">'+esc((fam.familyName||'L').charAt(0))+'</div>';
+    H.push(
+      '<section class="overture">'+
+        (isPrivate?'<div class="ov-badge">\uD83D\uDD12 Private \u00b7 shared by link</div>':'')+
+        '<div class="ov-inner">'+
+          crest+
+          '<div class="ov-eyebrow">A Family Archive</div>'+
+          '<h1 class="ov-title"><span class="the">The</span>'+esc(fam.familyName)+'<em>Family Archive</em></h1>'+
+          (fam.years?'<div class="ov-years">'+esc(fam.years)+'</div>':'')+
+        '</div>'+
+        '<div class="ov-scroll">Begin</div>'+
+      '</section>'
+    );
+
+    /* ── INTRO ── */
+    if(fam.intro){
+      var paras=String(fam.intro).split(/\n\n+/).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+      H.push('<section class="intro"><div class="intro-inner reveal"><div class="rule"></div>'+paras+'</div></section>');
     }
 
-    document.title = 'The ' + fam.familyName + ' Family Archive | LegacyWorks';
+    /* ── QUOTE ── */
+    if(fam.quote&&fam.quote.text){
+      H.push('<section class="quote"><div class="quote-inner reveal">'+
+        '<blockquote>'+esc(fam.quote.text)+'</blockquote>'+
+        (fam.quote.attrib?'<cite>'+esc(fam.quote.attrib)+'</cite>':'')+
+      '</div></section>');
+    }
 
-    // --- build films ---
-    var filmsHtml = (fam.films || []).map(function(f){
-      var vert = f.vertical ? ' vertical' : '';
-      var center = f.vertical ? ' center' : '';
-      return '' +
-        '<div class="fa-film">' +
-          '<div class="fa-film-video' + vert + '">' +
-            '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(f.id) + '" ' +
-              'title="' + esc(f.title) + '" allowfullscreen loading="lazy" ' +
-              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>' +
-          '</div>' +
-          '<div class="fa-film-meta' + center + '">' +
-            (f.date ? '<div class="fa-date">Recorded ' + esc(f.date) + '</div>' : '') +
-            '<h2>' + esc(f.title) + '</h2>' +
-            (f.desc ? '<p>' + esc(f.desc) + '</p>' : '') +
-          '</div>' +
-        '</div>';
-    }).join('');
-
-    var badge = isPrivate
-      ? '<div class="fa-badge">\uD83D\uDD12 &nbsp;Private &mdash; visible only to those with this link</div>'
-      : '';
-
-    var shareCopy = isPrivate
-      ? 'Anyone with this link can watch. Send it to brothers, sisters, children, grandchildren \u2014 anyone who should have these stories. There\u2019s no login and nothing to install.'
-      : 'Your family chose to make this archive public. Share it with anyone \u2014 there\u2019s no login and nothing to install.';
-
-    app.innerHTML = '' +
-      '<section class="fa-hero"><div class="fa-hero-inner">' +
-        '<div class="fa-eyebrow">A family archive</div>' +
-        '<h1>The ' + esc(fam.familyName) + '<br><em>Family Archive</em></h1>' +
-        '<p>' + esc(fam.intro || '') + '</p>' +
-        badge +
-      '</div></section>' +
-      '<section class="fa-films"><div class="wrap">' + filmsHtml + '</div></section>' +
-      '<section class="fa-share-wrap"><div class="fa-share">' +
-        '<h3>Share this with your family</h3>' +
-        '<p>' + shareCopy + '</p>' +
-        '<div class="fa-share-row">' +
-          '<input type="text" class="fa-url" id="shareUrl" readonly />' +
-          '<button class="fa-copy" id="copyBtn">Copy link</button>' +
-        '</div>' +
-      '</div></section>' +
-      '<div class="fa-foot">' +
-        '<div class="fa-mark">Legacy<span>Works</span></div>' +
-        '<p>Every life remembered.</p>' +
-        '<p style="margin-top:.75rem"><a href="https://legacyworks.studio">legacyworks.studio</a></p>' +
+    /* ── FILMS ── */
+    var films=(fam.films||[]).map(function(f,i){
+      var vert=f.vertical?' vertical':'';
+      return '<div class="film reveal">'+
+        '<div class="film-index">'+
+          '<span class="film-num">'+roman(i+1)+'</span>'+
+          (f.chapter?'<span class="film-chapter">'+esc(f.chapter)+'</span>':'')+
+        '</div>'+
+        '<div class="film-frame'+vert+'">'+
+          '<iframe src="https://www.youtube-nocookie.com/embed/'+esc(f.id)+'" title="'+esc(f.title||'')+'" '+
+            'allowfullscreen loading="lazy" '+
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>'+
+        '</div>'+
+        '<div class="film-meta">'+
+          (f.title?'<h3>'+esc(f.title)+'</h3>':'')+
+          (f.desc?'<p>'+esc(f.desc)+'</p>':'')+
+          (f.date?'<div class="film-date">Recorded '+esc(f.date)+'</div>':'')+
+        '</div>'+
+        (i<fam.films.length-1?'<div class="film-div"></div>':'')+
       '</div>';
+    }).join('');
+    H.push('<section class="films"><div class="films-inner">'+
+      '<div class="films-head reveal"><div class="rule"></div>'+
+        '<div class="lbl">The Recordings</div>'+
+        '<h2>In their own voice</h2>'+
+      '</div>'+films+'</div></section>');
 
-    // share box
-    var input = document.getElementById('shareUrl');
-    input.value = window.location.origin + window.location.pathname;
-    document.getElementById('copyBtn').addEventListener('click', function(){
-      var btn = this;
-      function done(){ var t = btn.textContent; btn.textContent = 'Copied \u2713';
-        setTimeout(function(){ btn.textContent = t; }, 1800); }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(input.value).then(done).catch(fallback);
-      } else { fallback(); }
-      function fallback(){
-        input.select(); input.setSelectionRange(0, 99999);
-        try { document.execCommand('copy'); done(); }
-        catch(e){ window.prompt('Copy this link:', input.value); }
-      }
+    /* ── GALLERY ── */
+    if(fam.gallery&&fam.gallery.length){
+      var imgs=fam.gallery.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" />';}).join('');
+      H.push('<section class="gallery"><div class="gallery-inner reveal">'+
+        '<div class="gallery-head"><div class="lbl">Photographs</div></div>'+
+        '<div class="gallery-grid">'+imgs+'</div></div></section>');
+    }
+
+    /* ── TIMELINE ── */
+    if(fam.timeline&&fam.timeline.length){
+      var items=fam.timeline.map(function(t){
+        return '<div class="tl-item"><div class="tl-year">'+esc(t.year)+'</div>'+
+          '<div class="tl-event">'+esc(t.event)+'</div></div>';
+      }).join('');
+      H.push('<section class="timeline"><div class="tl-inner reveal">'+
+        '<div class="tl-head"><div class="lbl">A Life</div><h2>The years</h2></div>'+
+        '<div class="tl-list">'+items+'</div></div></section>');
+    }
+
+    /* ── SHARE ── */
+    var shareCopy=isPrivate
+      ? 'Anyone with this link can watch \u2014 send it to brothers, sisters, children, and the grandchildren still to come. No login, nothing to install.'
+      : 'Your family chose to share this openly. Send it to anyone \u2014 there is no login and nothing to install.';
+    H.push('<section class="share"><div class="share-inner reveal">'+
+      '<h3>Share this with your family</h3>'+
+      '<p>'+shareCopy+'</p>'+
+      '<div class="share-row">'+
+        '<input class="share-url" id="shareUrl" readonly />'+
+        '<button class="share-btn" id="copyBtn">Copy link</button>'+
+      '</div></div></section>');
+
+    /* ── COLOPHON ── */
+    H.push('<section class="colophon"><div class="col-inner reveal">'+
+      (fam.closing?'<div class="col-closing">'+esc(fam.closing)+'</div>':'')+
+      '<div class="col-mark">Legacy<span>Works</span></div>'+
+      '<div class="col-tag">Capture. Preserve. Remember.</div>'+
+      '<a class="col-link" href="https://legacyworks.studio">legacyworks.studio</a>'+
+    '</div></section>');
+
+    app.innerHTML=H.join('');
+
+    /* share box */
+    var inp=document.getElementById('shareUrl');
+    inp.value=location.origin+location.pathname;
+    document.getElementById('copyBtn').addEventListener('click',function(){
+      var b=this;
+      function done(){var t=b.textContent;b.textContent='Copied \u2713';setTimeout(function(){b.textContent=t;},1800);}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(inp.value).then(done).catch(fb);}else{fb();}
+      function fb(){inp.select();inp.setSelectionRange(0,99999);try{document.execCommand('copy');done();}catch(e){window.prompt('Copy this link:',inp.value);}}
     });
+
+    /* reveal on scroll */
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
   })();
   </script>
 </body>
