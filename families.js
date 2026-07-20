@@ -50,7 +50,7 @@ window.LW_FAMILIES = {
     subject: "Mike Linton",
     years: "A life in building things that last",
     visibility: "private",
-    portrait: "",
+    portrait: "images/mike.png",
     intro:
       "Every family has a story of how it came to be \u2014 the risks taken, the values passed down, the work built by one generation and carried by the next.\n\n" +
       "This is that story for the Lintons: from a company started in Salt Lake City in 1983, to the family who still runs it together today. Told the way it should be \u2014 in their own voices, kept for the generations still to come.",
