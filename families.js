@@ -60,8 +60,8 @@ window.LW_FAMILIES = {
     },
     films: [
       { id: "2OOblkvCG_I", chapter: "The featured story", title: "Mike Linton: A life of leadership", desc: "Mike shares his values, memories, and the family story he wants the next generation to remember.", date: "2026", vertical: false },
-      { id: "Qu8vU9fs4SU", chapter: "A moment", title: "The stories we almost lost", desc: "The kind of memory that only surfaces when someone finally sits down and asks.", date: "2026", vertical: true },
-      { id: "k3F27M_vyEw", chapter: "A reflection", title: "On writing it down before it\u2019s gone", desc: "Why the stories worth keeping are the ones we so often mean to record, and don\u2019t.", date: "2026", vertical: true }
+      { id: "Qu8v", chapter: "A moment", title: "The stories we almost lost", desc: "The kind of memory that only surfaces when someone finally sits down and asks.", date: "2026", vertical: true },
+      { id: "k3F27", chapter: "A reflection", title: "On writing it down before it\u2019s gone", desc: "Why the stories worth keeping are the ones we so often mean to record, and don\u2019t.", date: "2026", vertical: true }
     ],
     gallery: [],
     timeline: [
